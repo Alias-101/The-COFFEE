@@ -178,6 +178,9 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
 /* step 4 + sticker */
 .stwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .stwrap>*{min-width:0}
+.stcol{min-width:0;display:flex;flex-direction:column}
+.stlink{margin-top:8px;width:100%;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
+.stlink:hover{color:var(--forest)}
 .nin{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;font-weight:700;outline:none;background:#fff}
 .nin:focus{border-color:var(--forest);box-shadow:0 0 0 4px rgba(27,77,62,.09)}
 .sticker{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 22px rgba(23,35,30,.07);min-width:0;overflow:hidden}
@@ -403,13 +406,15 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
           </div>
         </div>
         <div class="btnrow">
-          <button type="button" class="btn primary" id="stickerBtn"></button>
+          <button type="button" class="btn primary" id="saveBtn"></button>
           <button type="button" class="btn dark" id="printBtn"></button>
-          <button type="button" class="btn" id="saveBtn"></button>
         </div>
         <p class="empty" id="stickerNote"></p>
       </div>
-      <div class="sticker" id="sticker"></div>
+      <div class="stcol">
+        <div class="sticker" id="sticker"></div>
+        <button type="button" class="stlink" id="labelBtn"></button>
+      </div>
     </div>
   </section>
 
@@ -507,7 +512,7 @@ var T={
   lblBagPrice:'سعر الكيس',lblCups:'كوب (7 جم/كوب)',
   l4:'بطاقة الملخص والطباعة',h4:'ملصق الكيس',
   lblName:'اسم التوليفة',lblQuickW:'الوزن بسرعة',
-  stickerBtn:'احفظ للطباعة (PNG)',printBtn:'طباعة الملصق (PDF)',saveBtn:'احفظ التوليفة',
+  saveLabel:'حفظ الملصق صورة',printBtn:'طباعة الملصق (PDF)',saveBtn:'احفظ التوليفة',
   stickerNote:'الملصق بيتحفظ كصورة عالية الدقة على جهازك.',
   lblSaved:'توليفاتي المحفوظة',exportBtn:'تصدير JSON',importBtn:'استيراد',resetBtn:'إعادة تعيين كل شيء',
   savedEmpty:'لسه مفيش توليفات محفوظة. اكتب اسم واضغط «احفظ التوليفة».',
@@ -549,7 +554,7 @@ var T={
   lblBagPrice:'Bag price',lblCups:'Cups (7 g/cup)',
   l4:'Summary Card & Print',h4:'Bag sticker',
   lblName:'Blend name',lblQuickW:'Quick weight',
-  stickerBtn:'Save for print (PNG)',printBtn:'Print sticker (PDF)',saveBtn:'Save blend',
+  saveLabel:'Save label as image',printBtn:'Print sticker (PDF)',saveBtn:'Save blend',
   stickerNote:'The sticker is saved as a high-resolution image on your device.',
   lblSaved:'My Saved Blends',exportBtn:'Export JSON',importBtn:'Import',resetBtn:'Reset everything',
   savedEmpty:'No saved blends yet. Type a name and press "Save blend".',
@@ -1326,7 +1331,7 @@ function applyLang(){
   document.getElementById('l4').textContent=t.l4; document.getElementById('h4').textContent=t.h4;
   document.getElementById('lblName').textContent=t.lblName;
   document.getElementById('lblQuickW').textContent=t.lblQuickW;
-  document.getElementById('stickerBtn').textContent=t.stickerBtn;
+  document.getElementById('labelBtn').textContent=t.saveLabel;
   document.getElementById('printBtn').textContent=t.printBtn;
   document.getElementById('saveBtn').textContent=t.saveBtn;
   document.getElementById('stickerNote').textContent=t.stickerNote;
@@ -1370,7 +1375,7 @@ document.getElementById('addBean').addEventListener('click',function(){
   state.rows.push({i:pick,s:share}); normShares(); clearPin(); buildRows(); update();
 });
 document.getElementById('blendName').addEventListener('input',function(){ state.name=this.value; renderSticker(); buildPrint(); });
-document.getElementById('stickerBtn').addEventListener('click',exportSticker);
+document.getElementById('labelBtn').addEventListener('click',exportSticker);
 document.getElementById('printBtn').addEventListener('click',function(){ buildPrint(); window.print(); });
 document.getElementById('saveBtn').addEventListener('click',saveBlend);
 document.getElementById('exportBtn').addEventListener('click',downloadJSON);
