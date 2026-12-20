@@ -295,8 +295,8 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
   .tb-t{font-size:13px}
   .sumbox{grid-template-columns:1fr}
   .ctable th,.ctable td{padding:7px 6px;font-size:11.5px}
-  .wrow #weightIn{width:80px}
-  .wrow .quick button{padding-left:9px;padding-right:9px}
+  .wrow #weightIn{width:64px;height:32px;padding:0 6px;font-size:15px}
+  .wrow .quick button{padding:6px 7px;font-size:11.5px;border-radius:9px}
 }
 </style>
 </head>
@@ -328,11 +328,10 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
     <div class="fld">
       <span class="lbl" id="lblWeight"></span>
       <div class="wrow" id="weightRow">
-        <input type="number" class="win" id="weightIn" min="1" max="5000" step="1" value="300" inputmode="numeric">
+        <input type="number" class="win" id="weightIn" min="1" max="5000" step="1" value="1000" inputmode="numeric">
         <span class="wu" id="wUnit"></span>
         <div class="quick" id="quickW">
           <button type="button" data-w="250">250</button>
-          <button type="button" data-w="300">300</button>
           <button type="button" data-w="500">500</button>
           <button type="button" data-w="1000">1000</button>
         </div>
@@ -403,7 +402,6 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
         <div class="fld"><span class="lbl" id="lblQuickW"></span>
           <div class="quick" id="quickW2">
             <button type="button" data-w="250">250</button>
-            <button type="button" data-w="300">300</button>
             <button type="button" data-w="500">500</button>
             <button type="button" data-w="1000">1000</button>
           </div>
@@ -500,8 +498,8 @@ var T={
   priceBtn:'تعديل الأسعار',
   lblStrength:'القوة',lblRobusta:'روبوستا',lblArabica:'أرابيكا',
   l1:'مكونات التوليفة',h1:'الوزن والطحن والتحميص',
-  lblGrind:'نوع الطحن / التحضير',lblRoast:'درجة التحميص',lblWeight:'الوزن الكلي المحمص',wUnit:'جم',
-  lblBeans:'أصناف البن',addBean:'+ إضافة نوع بن',del:'حذف الصنف',perKg:'ج.م/كجم',
+  lblGrind:'نوع الطحن / التحضير',lblRoast:'درجة التحميص',lblWeight:'الوزن الكلي المحمص',wUnit:'جرام',
+  lblBeans:'أصناف البن',addBean:'+ إضافة نوع بن',del:'حذف الصنف',perKg:'جنيه/كجم',
   witch:'التحويجة',plain:'سادة',spiced:'محوّج',spPctLbl:'نسبة التحويجة',
   wLine1:'التحويجة',wLine2:'من الوزن',
   l2:'طعم التوليفة',h2:'اسحب النقطة أو الشرائط',
@@ -510,9 +508,9 @@ var T={
   tasteNote:'أي تغيير في الأصناف أو الجرامات أو درجة التحميص بيحدّث الرسم والشرائط فوراً. سحب أي نقطة أو شريط بيظبّط نسب الأصناف اللي انت مختارها ويزوّد صنف من الكتالوج لو ده قرّب للطعم، من غير ما يشيل أو يستبدل أي صنف اخترته بإيدك؛ ولو مش قادر يوصل للطعم بيقولك الفرق كام. زر «طابِق الأصناف على الطعم» هو الحل الكامل: ممكن يستبدل الأصناف ويجيب أقرب توليفة من 3 أصناف من الـ14.',
   l3:'حساب التوليفة',h3:'محمص وأخضر وسعر',
   lblLoss:'فقد التحميص',lossUnit:'%',
-  thItem:'المكوّن',thPct:'النسبة',thRoasted:'محمص (جم)',thGreen:'أخضر مطلوب (جم)',
+  thItem:'المكوّن',thPct:'النسبة',thRoasted:'محمص (جرام)',thGreen:'أخضر مطلوب (جرام)',
   tfTotal:'الإجمالي',lgBeans:'بنون',lgSpice:'تحويجة',
-  lblBagPrice:'سعر الكيس',lblCups:'كوب (7 جم/كوب)',
+  lblBagPrice:'سعر الكيس',lblCups:'كوب (7 جرام/كوب)',
   l4:'بطاقة الملخص والطباعة',h4:'ملصق الكيس',
   lblName:'اسم التوليفة',lblQuickW:'الوزن بسرعة',
   saveLabel:'حفظ الملصق صورة',printBtn:'طباعة الملصق (PDF)',saveBtn:'احفظ التوليفة',
@@ -533,8 +531,8 @@ var T={
   printTitle:'توليفة قهوة',printBrew:'نوع البن / الطحن',printRoast:'درجة التحميص',printWeight:'الوزن الكلي',
   printStrength:'القوة',printRobusta:'روبوستا',printBean:'الصنف',printPct:'النسبة',printGrams:'الوزن',printCost:'التكلفة',
   printSpice:'التحويجة',printTotal:'الإجمالي',persLabelP:'شخصية التوليفة',
-  printFoot:'كل الأسعار بالجنيه المصري (ج.م) · الحساب: سعر الكيلو ÷ 1000 × الوزن · الأوزان بالجرام.',
-  currency:'ج.م',g:'جم',
+  printFoot:'كل الأسعار بالجنيه المصري · الحساب: سعر الكيلو ÷ 1000 × الوزن · الأوزان بالجرام.',
+  currency:'جنيه',g:'جرام',gu:'جرام',
   stSub:'توليفة خاصة',stTotal:'سعر الكيس',stWeight:'الوزن',stCups:'كوب'
  },
  en:{
@@ -542,7 +540,7 @@ var T={
   priceBtn:'Price Manager',
   lblStrength:'Strength',lblRobusta:'Robusta',lblArabica:'Arabica',
   l1:'Blend Components',h1:'Weight, grind & roast',
-  lblGrind:'Brew & Grind',lblRoast:'Roast Level',lblWeight:'Total Roasted Weight',wUnit:'g',
+  lblGrind:'Brew & Grind',lblRoast:'Roast Level',lblWeight:'Total Roasted Weight',wUnit:'gram',
   lblBeans:'Blend Beans',addBean:'+ Add Bean',del:'Remove bean',perKg:'EGP/kg',
   witch:'Spice Blend',plain:'Plain',spiced:'Spiced',spPctLbl:'Spice share',
   wLine1:'Spice blend',wLine2:'of weight',
@@ -552,9 +550,9 @@ var T={
   tasteNote:'Any change to the beans, grams or roast updates the chart and the sliders instantly. Dragging a vertex or a slider re-fits the beans you picked and may add a bean from the catalog if that gets closer, but it never removes or replaces a bean you chose by hand; if it cannot reach the taste it tells you how far off it is. The match button is the full solve: it may swap beans and return the closest 3-bean blend from the 14.',
   l3:'Blend Cost',h3:'Roasted, green & price',
   lblLoss:'Roast loss',lossUnit:'%',
-  thItem:'Component',thPct:'Share',thRoasted:'Roasted (g)',thGreen:'Green required (g)',
+  thItem:'Component',thPct:'Share',thRoasted:'Roasted (gram)',thGreen:'Green required (gram)',
   tfTotal:'Total',lgBeans:'Beans',lgSpice:'Spices',
-  lblBagPrice:'Bag price',lblCups:'Cups (7 g/cup)',
+  lblBagPrice:'Bag price',lblCups:'Cups (7 gram/cup)',
   l4:'Summary Card & Print',h4:'Bag sticker',
   lblName:'Blend name',lblQuickW:'Quick weight',
   saveLabel:'Save label as image',printBtn:'Print sticker (PDF)',saveBtn:'Save blend',
@@ -576,7 +574,7 @@ var T={
   printStrength:'Strength',printRobusta:'Robusta',printBean:'Bean',printPct:'Share',printGrams:'Weight',printCost:'Cost',
   printSpice:'Spice Blend',printTotal:'Total',persLabelP:'Blend personality',
   printFoot:'All prices in Egyptian Pounds (EGP) · Price = price per kg ÷ 1000 × grams · Weights in grams.',
-  currency:'EGP',g:'g',
+  currency:'EGP',g:'gram',gu:'gram',
   stSub:'Custom blend',stTotal:'Bag price',stWeight:'Weight',stCups:'cups'
  }
 };
@@ -584,7 +582,7 @@ function T_(){ return T[state.lang]; }
 function L(o){ return state.lang==='ar'? o.ar : o.en; }
 
 /* ================= state ================= */
-var state={lang:'ar',grind:'turkish-c',roast:'medium',weight:300,loss:16,name:'',witch:false,spicePct:6,
+var state={lang:'ar',grind:'turkish-c',roast:'medium',weight:1000,loss:16,name:'',witch:false,spicePct:6,
   spices:['cardamom','mastic','nutmeg','clove'],tastePinned:null,
   rows:[{i:0,s:33.34},{i:1,s:33.33},{i:12,s:33.33}]};
 
@@ -813,7 +811,7 @@ function buildRows(){
       var meta=el('div','bmeta');
       var gbox=el('label','gbox');
       var gin=document.createElement('input'); gin.type='number'; gin.className='gin'; gin.min='0'; gin.step='1'; gin.inputMode='numeric';
-      var gu=el('span',null,T_().g);
+      var gu=el('span',null,T_().gu);
       gbox.appendChild(gin); gbox.appendChild(gu); meta.appendChild(gbox);
 
       var pb=document.createElement('button'); pb.type='button'; pb.className='pbadge2';
@@ -1400,10 +1398,10 @@ document.getElementById('importFile').addEventListener('change',function(){
   rd.readAsText(f); this.value='';
 });
 document.getElementById('resetBtn').addEventListener('click',function(){
-  state.grind='turkish-c'; state.roast='medium'; state.weight=300; state.loss=16;
+  state.grind='turkish-c'; state.roast='medium'; state.weight=1000; state.loss=16;
   state.witch=false; state.spicePct=6; state.spices=['cardamom','mastic','nutmeg','clove'];
   state.rows=[{i:0,s:33.34},{i:1,s:33.33},{i:12,s:33.33}]; state.name=''; state.tastePinned=null;
-  document.getElementById('weightIn').value='300';
+  document.getElementById('weightIn').value='1000';
   document.getElementById('lossIn').value='16';
   document.getElementById('blendName').value='';
   buildSelects(); buildRows(); buildSpices(); update();
