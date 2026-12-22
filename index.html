@@ -104,6 +104,25 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
 .bcost{font-size:12.5px;font-weight:800;color:var(--ink2)}
 .addbtn{width:100%;border:1.5px dashed var(--line);background:#FBFCFB;color:var(--muted);border-radius:13px;padding:12px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:.15s}
 .addbtn:hover{border-color:var(--forest);color:var(--forest)}
+/* blend composition bar + legend */
+.mixbar{margin:10px 2px 0}
+.mixpill{position:relative;display:flex;gap:2px;padding:3px;background:linear-gradient(180deg,#FFFFFF 0%,#E7EEEA 100%);border:3px solid #101A16;border-radius:99px;box-sizing:border-box;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 12px rgba(23,35,30,.15),0 8px 18px -12px rgba(23,35,30,.5)}
+.mseg{flex:0 0 0;min-width:0;height:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.16)}
+.mlbl{font-family:'Cairo',sans-serif;font-size:clamp(11px,1vw,14px);font-weight:800;line-height:1;white-space:nowrap}
+.mlbl.sm{font-size:clamp(9px,.78vw,10.5px)}
+.mmeas{position:absolute;left:0;top:0;visibility:hidden;display:block;transform:none}
+.mixleg{display:flex;gap:6px;margin-top:9px}
+.mleg{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.mlegdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.mlegnm{font-size:clamp(11px,.9vw,13px);font-weight:700;line-height:1.25;color:var(--ink2);overflow-wrap:break-word}
+.ps-mix{margin:0 0 9px}
+.ps-pill{display:flex;gap:2px;padding:2px;background:linear-gradient(180deg,#FFFFFF 0%,#E6ECE8 100%);border:2px solid #17231E;border-radius:99px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ps-seg{flex:0 0 0;min-width:0;height:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.14);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ps-seg span{font-family:'Cairo',sans-serif;font-size:9px;font-weight:800;line-height:1;white-space:nowrap}
+.ps-leg{display:flex;gap:6px;margin-top:5px}
+.ps-legit{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.ps-legdot{width:6px;height:6px;border-radius:50%;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ps-legnm{font-size:8.5px;font-weight:700;line-height:1.2;color:#31413A;overflow-wrap:break-word}
 /* spices */
 .wsec{border-top:1px solid var(--line2);margin-top:16px;padding-top:14px}
 .whead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -331,6 +350,11 @@ body.dragging{overscroll-behavior:none}
     </div>
   </div>
 
+  <div class="mixbar" id="mixBar">
+    <div class="mixpill" id="mixPill" role="img"></div>
+    <div class="mixleg" id="mixLeg"></div>
+  </div>
+
   <section class="card" id="step1">
     <div class="ch"><span class="n">1</span><h2 id="l1"></h2><span class="hint" id="h1"></span></div>
     <div class="frow">
@@ -349,7 +373,7 @@ body.dragging{overscroll-behavior:none}
         </div>
       </div>
     </div>
-    <div class="ch" style="margin-top:4px"><span class="hint" style="margin-inline-start:0" id="lblBeans"></span><span class="hint" id="beanCount">3/4</span></div>
+    <div class="ch" style="margin-top:4px"><span class="hint" style="margin-inline-start:0" id="lblBeans"></span><span class="hint" id="beanCount">3/5</span></div>
     <div id="beanRows"></div>
     <button type="button" class="addbtn" id="addBean"></button>
     <div class="wsec">
@@ -503,7 +527,7 @@ var SPICES=[
  {v:'clove',ar:'قرنفل',en:'Clove',p:700}
 ];
 var TASTE_ROAST={light:{acid:0.6,bitter:-0.5},medium:{},dark:{body:0.6,bitter:0.6,acid:-0.6}};
-var MAXROWS=4, SPICE_PCTS=[3,6,9];
+var MAXROWS=5, SPICE_PCTS=[3,6,9];
 var DEF_BEAN_P=BEANS.map(function(b){return b.p;});
 var DEF_SPICE_P=SPICES.map(function(s){return s.p;});
 
@@ -845,7 +869,7 @@ function buildSelects(){
 }
 
 /* ================= bean rows ================= */
-var rowEls=[];
+var rowEls=[], mixSegEls=[], mixLegEls=[], mixAria='', mixW=0, MIX_LW={}, MIX_SPAN=null;
 function buildRows(){
   var box=document.getElementById('beanRows'), i, j;
   box.innerHTML=''; rowEls=[];
@@ -898,7 +922,105 @@ function buildRows(){
   add.textContent=T_().addBean;
   add.disabled=state.rows.length>=MAXROWS;
   add.hidden=state.rows.length>=MAXROWS;
+  buildMixBar();
 }
+/* ================= blend composition bar + legend ================= */
+function mixTextOn(hex){
+  var h=String(hex||'').replace('#','');
+  if(h.length===3) h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+  function ch(v){ v=(parseInt(v,16)||0)/255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+  var L=0.2126*ch(h.substr(0,2))+0.7152*ch(h.substr(2,2))+0.0722*ch(h.substr(4,2));
+  return (L+0.05)/0.0645 >= 1.05/(L+0.05) ? '#17231E' : '#FFFFFF';
+}
+function mixRGB(hex){
+  var h=String(hex||'').replace('#','');
+  if(h.length===3) h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+  return [parseInt(h.substr(0,2),16)||0, parseInt(h.substr(2,2),16)||0, parseInt(h.substr(4,2),16)||0];
+}
+function mixShade(hex,t){
+  var c=mixRGB(hex), i, v, o=[];
+  for(i=0;i<3;i++){ v=c[i]; o.push(Math.round(t>=0 ? v+(255-v)*t : v*(1+t))); }
+  return 'rgb('+o[0]+','+o[1]+','+o[2]+')';
+}
+function mixBlend(hex,to,t){
+  var c=mixRGB(hex), i, o=[];
+  for(i=0;i<3;i++) o.push(Math.round(c[i]+(to-c[i])*t));
+  return 'rgb('+o[0]+','+o[1]+','+o[2]+')';
+}
+function mixLum(rgbStr){
+  var m=String(rgbStr).match(/[\d.]+/g)||[0,0,0];
+  function ch(v){ v=v/255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+  return 0.2126*ch(+m[0])+0.7152*ch(+m[1])+0.0722*ch(+m[2]);
+}
+function mixGrad(hex){
+  return 'linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.24) 16%, rgba(255,255,255,.06) 36%, rgba(255,255,255,0) 52%, rgba(0,0,0,.12) 100%), linear-gradient(180deg,'+
+    mixShade(hex,.28)+' 0%,'+hex+' 48%,'+mixShade(hex,-.24)+' 100%)';
+}
+function mixTextOn2(hex){ return mixTextOn(hex); }
+function mixLblW(txt,small){
+  var key=txt+(small?'|s':'|n');
+  if(MIX_LW[key]!=null) return MIX_LW[key];
+  var pill=document.getElementById('mixPill');
+  if(!pill) return 0;
+  if(!MIX_SPAN||MIX_SPAN.parentNode!==pill){
+    MIX_SPAN=el('span','mlbl mmeas');
+    pill.appendChild(MIX_SPAN);
+  }
+  MIX_SPAN.className=small?'mlbl sm mmeas':'mlbl mmeas';
+  MIX_SPAN.textContent=txt;
+  var w=MIX_SPAN.offsetWidth||0;
+  MIX_LW[key]=w;
+  return w;
+}
+function buildMixBar(){
+  var pill=document.getElementById('mixPill'), leg=document.getElementById('mixLeg');
+  if(!pill||!leg) return;
+  pill.innerHTML=''; leg.innerHTML='';
+  mixSegEls=[]; mixLegEls=[]; mixAria=''; mixW=0; MIX_SPAN=null;
+  for(var i=0;i<state.rows.length;i++){
+    var b=BEANS[state.rows[i].i];
+    var seg=el('div','mseg'), lb=el('span','mlbl','');
+    seg.appendChild(lb); pill.appendChild(seg);
+    mixSegEls.push({seg:seg,lbl:lb,col:'',txt:'',mode:'',show:null});
+    var it=el('div','mleg'), dot=el('span','mlegdot'), nm=el('span','mlegnm',L(b));
+    dot.style.background=b.c;
+    it.appendChild(dot); it.appendChild(nm); leg.appendChild(it);
+    mixLegEls.push({it:it,dot:dot,nm:nm,col:b.c,name:L(b),show:true});
+  }
+}
+function paintMixBar(){
+  var pill=document.getElementById('mixPill');
+  if(!pill||!mixSegEls.length) return;
+  var n=state.rows.length, i, vis=0, pcts=pctRounded(), aria='';
+  for(i=0;i<n;i++) if(state.rows[i].s>0.0001) vis++;
+  if(mixW<=0) mixW=pill.clientWidth||0;
+  var avail=Math.max(0,mixW-6-Math.max(0,vis-1)*2);
+  for(i=0;i<n;i++){
+    var b=BEANS[state.rows[i].i], s=clamp(state.rows[i].s,0,100), p=pcts[i], show=s>0.0001;
+    var e=mixSegEls[i];
+    if(e.col!==b.c){ e.col=b.c; e.seg.style.backgroundImage=mixGrad(b.c); e.lbl.style.color=mixTextOn2(b.c); }
+    if(e.show!==show){ e.show=show; e.seg.style.display=show?'flex':'none'; }
+    e.seg.style.flexGrow=(s>0?s:0).toFixed(4);
+    var txt=p+'%', w=avail*s/100, mode='off';
+    if(w>=mixLblW(txt,false)+8) mode='';
+    else if(w>=mixLblW(txt,true)+6) mode='sm';
+    if(e.txt!==txt||e.mode!==mode){
+      e.txt=txt; e.mode=mode;
+      e.lbl.textContent=(mode==='off')?'':txt;
+      e.lbl.className=(mode==='sm')?'mlbl sm':'mlbl';
+    }
+    aria+=(i?' · ':'')+L(b)+' '+p+'%';
+    var g=mixLegEls[i];
+    if(g){
+      if(g.show!==show){ g.show=show; g.it.style.display=show?'flex':'none'; }
+      if(g.col!==b.c){ g.col=b.c; g.dot.style.background=b.c; }
+      if(g.name!==L(b)){ g.name=L(b); g.nm.textContent=L(b); }
+    }
+  }
+  if(aria!==mixAria){ mixAria=aria; pill.setAttribute('aria-label',aria); }
+}
+window.addEventListener('resize',function(){ mixW=0; MIX_LW={}; if(mixSegEls.length) paintMixBar(); });
+window.addEventListener('orientationchange',function(){ mixW=0; MIX_LW={}; if(mixSegEls.length) paintMixBar(); });
 function startPriceEdit(btn,idx){
   var b=BEANS[state.rows[idx].i];
   var inp=document.createElement('input'); inp.type='number'; inp.className='priceIn'; inp.value=String(b.p); inp.min='1'; inp.step='10';
@@ -1117,6 +1239,7 @@ function paintDrag(){
   document.getElementById('mTotal').textContent=money(grandTotal())+' '+t.currency;
   var q=document.querySelectorAll('#quickW button, #quickW2 button');
   for(i=0;i<q.length;i++) q[i].classList.toggle('on',Number(q[i].dataset.w)===totalWeightOf());
+  paintMixBar();
   drawTaste();
 }
 function update(){
@@ -1162,7 +1285,7 @@ function update(){
   document.getElementById('mTotal').textContent=money(grandTotal())+' '+t.currency;
   var q=document.querySelectorAll('#quickW button, #quickW2 button');
   for(i=0;i<q.length;i++) q[i].classList.toggle('on',Number(q[i].dataset.w)===totalWeightOf());
-  renderTaste(); scheduleHeavy();
+  renderTaste(); paintMixBar(); scheduleHeavy();
 }
 
 /* ================= step 3 ================= */
@@ -1298,6 +1421,18 @@ function buildPrint(){
     rowsHtml+='<tr><td><span class="sw" style="background:'+b.c+'"></span>'+esc(L(b))+'</td><td class="tn">'+pcts[i]+'%</td><td class="tn">'+gram(gramsOf(i))+' '+t.g+'</td><td class="tn">'+money(priceOf(i))+' '+t.currency+'</td></tr>';
   }
   if(!rowsHtml) rowsHtml='<tr><td colspan="4" class="tn">—</td></tr>';
+  var mixPrint='', msegs='', mlegs='', mi, visN=0;
+  for(mi=0;mi<state.rows.length;mi++) if(state.rows[mi].s>0.0001) visN++;
+  if(visN){
+    for(mi=0;mi<state.rows.length;mi++){
+      var mrow=state.rows[mi], msh=clamp(mrow.s,0,100);
+      if(msh<=0.0001) continue;
+      var mbn=BEANS[mrow.i];
+      msegs+='<div class="ps-seg" style="flex-grow:'+msh.toFixed(4)+';background:'+mixGrad(mbn.c)+';color:'+mixTextOn2(mbn.c)+'"><span>'+pcts[mi]+'%</span></div>';
+      mlegs+='<div class="ps-legit"><span class="ps-legdot" style="background:'+mbn.c+'"></span><span class="ps-legnm">'+esc(L(mbn))+'</span></div>';
+    }
+    mixPrint='<div class="ps-mix"><div class="ps-pill">'+msegs+'</div><div class="ps-leg">'+mlegs+'</div></div>';
+  }
   if(spOn()&&state.spices.length){
     var sN=state.spices.length,sG=spiceTotalGrams(),sg2=sG/sN,srows='';
     for(i=0;i<sN;i++){
@@ -1325,12 +1460,33 @@ function buildPrint(){
         '<div><span>'+esc(t.printStrength)+'</span><b><bdi dir="ltr">'+fmtS(strength())+' / 10</bdi></b></div>'+
         '<div><span>'+esc(t.printRobusta)+'</span><b>'+Math.round(robustaPct())+'%</b></div>'+
       '</div>'+
-      '<table class="ps-bt"><colgroup><col style="width:46%"><col style="width:16%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>'+esc(t.printBean)+'</th><th>'+esc(t.printPct)+'</th><th>'+esc(t.printGrams)+'</th><th>'+esc(t.printCost)+'</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+spiceHtml+
+      mixPrint+'<table class="ps-bt"><colgroup><col style="width:46%"><col style="width:16%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>'+esc(t.printBean)+'</th><th>'+esc(t.printPct)+'</th><th>'+esc(t.printGrams)+'</th><th>'+esc(t.printCost)+'</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+spiceHtml+
       '<div class="ps-tlabel">'+esc(t.l2)+'</div><div class="ps-taste">'+tcell+'</div>'+
       '<div class="ps-pers"><span>'+esc(t.persLabelP)+'</span> '+esc(cur)+'<small>'+esc(oth)+'</small></div>'+
       '<div class="ps-total"><span>'+esc(t.printTotal)+'</span><b>'+money(total)+' '+t.currency+'</b></div>'+
       '<div class="ps-foot">'+esc(t.printFoot)+'</div>'+
     '</div>';
+  fitPrintMix();
+}
+function fitPrintMix(){
+  var sh=document.getElementById('printSheet');
+  if(!sh) return;
+  var ps=sh.querySelector('.ps');
+  if(!ps||!ps.querySelector('.ps-pill')) return;
+  var oldDisp=sh.style.display;
+  try{
+    sh.style.display='block'; sh.style.visibility='hidden'; sh.style.position='absolute';
+    sh.style.insetInlineStart='0'; sh.style.top='0'; sh.style.width='186mm'; sh.style.zIndex='-1';
+    var segs=ps.querySelectorAll('.ps-seg'), i, sg, lb, need, avail;
+    for(i=0;i<segs.length;i++){
+      sg=segs[i]; lb=sg.firstChild;
+      if(!lb||!lb.getBoundingClientRect) continue;
+      avail=sg.getBoundingClientRect().width; need=lb.getBoundingClientRect().width;
+      if(need+3>avail) lb.style.display='none';
+    }
+  }catch(e){}
+  sh.style.display=oldDisp; sh.style.visibility=''; sh.style.position='';
+  sh.style.insetInlineStart=''; sh.style.top=''; sh.style.width=''; sh.style.zIndex='';
 }
 /* ================= price manager ================= */
 function renderPm(){
