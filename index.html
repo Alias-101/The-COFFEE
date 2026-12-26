@@ -91,7 +91,7 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
 [dir="ltr"] .sl{background:linear-gradient(to right,var(--bc,#1B4D3E) calc(var(--t,0.3)*100%),#E7EBE8 calc(var(--t,0.3)*100%))}
 .sl::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--bc,#1B4D3E);box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:grab}
 .sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--bc,#1B4D3E);cursor:grab}
-.pctv{flex:0 0 auto;min-width:52px;text-align:center;font-size:14px;font-weight:800;color:var(--forest)}
+.pctv{flex:0 0 auto;min-width:52px;text-align:center;font-size:13px;font-weight:800;color:#fff;background:var(--forest);border-radius:99px;padding:3px 9px;box-sizing:border-box;transition:background .15s ease}
 .bmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .gbox{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:11px;padding:6px 9px;background:#FBFCFB}
 .gbox input{width:64px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:800;text-align:center;color:var(--ink);outline:none;-moz-appearance:textfield;font-family:'Cairo',sans-serif}
@@ -106,13 +106,19 @@ h1,h2,h3,b,strong,.num{font-family:'Cairo','Tajawal',system-ui,sans-serif}
 .addbtn:hover{border-color:var(--forest);color:var(--forest)}
 /* blend composition bar + legend */
 .mixbar{margin:10px 2px 0;position:relative}
-.mixpill{position:relative;display:flex;gap:2px;padding:3px;background:linear-gradient(180deg,#FFFFFF 0%,#E7EEEA 100%);border:3px solid #FFFFFF;border-radius:99px;box-sizing:border-box;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 0 20px 1px rgba(255,255,255,.92)}
-.mseg{flex:0 0 0;min-width:0;height:26px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.16)}
+.mixpill{position:relative;display:flex;gap:2px;padding:3px;background:linear-gradient(180deg,#FFFFFF 0%,#E7EEEA 100%);border:3px solid #FFFFFF;border-radius:99px;box-sizing:border-box;overflow:visible;box-shadow:0 0 0 1px rgba(255,255,255,.95),0 0 20px 1px rgba(255,255,255,.92)}
+.mseg{flex:0 0 0;min-width:0;height:26px;transition:transform .16s ease,box-shadow .16s ease;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.16)}
+.mseg:first-child{border-start-start-radius:16px;border-end-start-radius:16px}
+.mseg:last-child{border-start-end-radius:16px;border-end-end-radius:16px}
+.mseg.hl{transform:scaleY(1.14);box-shadow:0 0 16px var(--hl,#1B4D3E),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.16);z-index:3}
+.mlegln{width:2px;height:14px;border-radius:2px;flex:0 0 auto;opacity:.95}
+.mleg.hl .mlegdot,.mleg.hl .mlegln{animation:pinPulse .9s ease-in-out infinite}
+@keyframes pinPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 .mlbl{font-family:'Cairo',sans-serif;font-size:clamp(11px,1vw,14px);font-weight:800;line-height:1;white-space:nowrap}
 .mlbl.sm{font-size:clamp(9px,.78vw,10.5px)}
 .mmeas{position:absolute;left:0;top:0;visibility:hidden;display:block;transform:none}
 .mixleg{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;margin:0;padding:0}
-.mleg{position:absolute;top:0;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;white-space:nowrap}
+.mleg{position:absolute;top:0;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;white-space:nowrap}
 .mlegdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
 .mlegnm{font-size:clamp(11px,.9vw,13px);font-weight:700;line-height:1.25;color:var(--ink2);white-space:nowrap;text-align:center}
 .ps-mix{margin:0 0 9px;position:relative}
@@ -188,7 +194,8 @@ body.dragging{overscroll-behavior:none}
 .ctable th.num{text-align:center}
 .ctable td{padding:9px 10px;border-bottom:1px solid var(--line2);font-weight:700;overflow-wrap:anywhere}
 .ctable td.num{text-align:center;white-space:nowrap;font-family:'Cairo',sans-serif}
-.ctable th:nth-child(1){width:42%}.ctable th:nth-child(2){width:18%}.ctable th:nth-child(3){width:40%}
+.ctable th:nth-child(1){width:40%}.ctable th:nth-child(2){width:16%}.ctable th:nth-child(3){width:22%}.ctable th:nth-child(4){width:22%}
+.ctable tfoot tr.tfsub td{font-weight:700;font-size:11.5px;color:var(--muted);padding-top:2px}
 .ctable tr.sp td{color:var(--amber)}
 .ctable tfoot td{border-bottom:0;font-weight:800;padding-top:12px}
 .lossrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;font-weight:700;color:var(--muted)}
@@ -380,10 +387,6 @@ body.dragging{overscroll-behavior:none}
         </div>
       </div>
     </div>
-    <div class="ch" style="margin-top:6px;gap:8px">
-      <span class="hint" style="margin-inline-start:0" id="lblAutoLock"></span>
-      <div class="wtog" id="autoLockTog"><button type="button" data-w="0"></button><button type="button" data-w="1"></button></div>
-    </div>
     <div class="ch" style="margin-top:4px"><span class="hint" style="margin-inline-start:0" id="lblBeans"></span><span class="hint" id="beanCount">3/5</span></div>
     <div id="beanRows"></div>
     <button type="button" class="addbtn" id="addBean"></button>
@@ -429,9 +432,9 @@ body.dragging{overscroll-behavior:none}
     <div class="ch"><span class="n">3</span><h2 id="l3"></h2><span class="hint" id="h3"></span></div>
     <div class="lossrow"><span id="lblLoss"></span><input type="number" id="lossIn" min="0" max="60" step="1" value="16"><span id="lossUnit"></span></div>
     <table class="ctable">
-      <thead><tr><th id="thItem"></th><th id="thPct" class="num"></th><th id="thGreen" class="num"></th></tr></thead>
+      <thead><tr><th id="thItem"></th><th id="thPct" class="num"></th><th id="thWeight" class="num"></th><th id="thCost" class="num"></th></tr></thead>
       <tbody id="calcBody"></tbody>
-      <tfoot><tr><td colspan="2" id="tfTotal"></td><td class="num" id="tfGreen"></td></tr></tfoot>
+      <tfoot><tr><td id="tfTotal"></td><td class="num" id="tfPct"></td><td class="num" id="tfGrams"></td><td class="num" id="tfCost"></td></tr><tr class="tfsub"><td colspan="4" id="tfSub"></td></tr></tfoot>
     </table>
     <div class="cbar" id="costBar"><i></i><i></i></div>
     <div class="cblegend"><span><em style="background:var(--forest)"></em><span id="lgBeans"></span></span><span><em style="background:var(--amber)"></em><span id="lgSpice"></span></span></div>
@@ -560,7 +563,7 @@ var T={
   tasteNote:'قيم الطعم الخمسة محسوبة من الأصناف اللي اخترتها ومن نصيب كل صنف ومن درجة التحميص. اسحب أي شريط أو أي نقطة على الرسم لتحديد الطعم اللي عايزه؛ النظام بيوزّع الجرامات على نفس أصنافك للوصول لأقرب نتيجة، وبيوريك الناتج الفعلي (بالخط المتقطع والرقم الصغير) جانب المطلوب. أصناف البن اللي اخترتها ما بتتغيّرش أبداً، ومجموع الجرامات بيفضل نفسه بالظبط.',
   l3:'حساب التوليفة',h3:'محمص وأخضر وسعر',
   lblLoss:'فقد التحميص',lossUnit:'%',
-  thItem:'المكوّن',thPct:'النسبة',thRoasted:'محمص (جرام)',thGreen:'المطلوب',
+  thItem:'الصنف',thPct:'النسبة',thWeight:'الوزن',thCost:'التكلفة',thRoasted:'محمص (جرام)',thGreen:'المطلوب',tfAvg:'متوسط سعر الكيلو',
   tfTotal:'الإجمالي',lgBeans:'بنون',lgSpice:'تحويجة',
   lblBagPrice:'سعر الكيس',lblCups:'كوب (7 جرام/كوب)',
   l4:'بطاقة الملخص والطباعة',h4:'ملصق الكيس',
@@ -602,7 +605,7 @@ var T={
   tasteNote:'The five taste values are computed from the beans you picked, each bean share and the roast. Drag a bar or a chart point to set the taste you want; the app redistributes grams across your chosen beans to get as close as it can, and shows the actual result (dashed line and small number) beside the wanted one. Your chosen beans are never added to, removed or swapped, and the grams always add up to the exact total.',
   l3:'Blend Cost',h3:'Roasted, green & price',
   lblLoss:'Roast loss',lossUnit:'%',
-  thItem:'Component',thPct:'Share',thRoasted:'Roasted (gram)',thGreen:'Required',
+  thItem:'Item',thPct:'Share',thWeight:'Weight',thCost:'Cost',thRoasted:'Roasted (gram)',thGreen:'Required',tfAvg:'Average per kg',
   tfTotal:'Total',lgBeans:'Beans',lgSpice:'Spices',
   lblBagPrice:'Bag price',lblCups:'Cups (7 gram/cup)',
   l4:'Summary Card & Print',h4:'Bag sticker',
@@ -894,7 +897,16 @@ function buildSelects(){
 }
 
 /* ================= bean rows ================= */
-var rowEls=[], mixSegEls=[], mixLegEls=[], mixAria='', mixW=0, MIX_LW={}, MIX_SPAN=null;
+var rowEls=[], mixSegEls=[], mixLegEls=[], mixAria='', mixW=0, MIX_LW={}, MIX_SPAN=null, hlIdx=-1;
+function applyHl(){
+  for(var i=0;i<mixSegEls.length;i++){
+    var on=(i===hlIdx);
+    if(mixSegEls[i]&&mixSegEls[i].seg) mixSegEls[i].seg.classList.toggle('hl',on);
+    if(mixLegEls[i]&&mixLegEls[i].it) mixLegEls[i].it.classList.toggle('hl',on);
+  }
+}
+function setHl(idx){ hlIdx=idx; applyHl(); }
+function clearHl(){ setHl(-1); }
 function buildRows(){
   var box=document.getElementById('beanRows'), i, j;
   box.innerHTML=''; rowEls=[];
@@ -918,6 +930,13 @@ function buildRows(){
       bp.addEventListener('click',function(){ bumpBean(idx,5); });
       var sl=document.createElement('input'); sl.type='range'; sl.className='sl'; sl.min='0'; sl.max='100'; sl.step='0.5';
       sl.value=String(state.rows[idx].s); sl.setAttribute('aria-label',L(BEANS[state.rows[idx].i]));
+      row.addEventListener('pointerenter',function(ev){ if(ev.pointerType==='mouse') setHl(idx); });
+      row.addEventListener('pointerleave',function(){ clearHl(); });
+      row.addEventListener('pointerdown',function(){ setHl(idx); });
+      row.addEventListener('pointerup',function(){ setHl(idx); });
+      row.addEventListener('pointercancel',function(){ clearHl(); });
+      row.addEventListener('focusin',function(){ setHl(idx); });
+      row.addEventListener('focusout',function(){ clearHl(); });
       sl.addEventListener('pointerdown',function(){ dragStart(); });
       sl.addEventListener('pointerup',function(){ dragEnd(); });
       sl.addEventListener('pointercancel',function(){ dragEnd(); });
@@ -936,8 +955,8 @@ function buildRows(){
       var bc=el('span','bcost'); meta.appendChild(bc);
       row.appendChild(meta);
 
-      sl.addEventListener('input',function(){ clearPin(); var v=parseFloat(this.value); if(state.autoLock!==false){ setSharePct(idx,v); } else { state.rows[idx].s=clamp(v,0,100); normShares(); } update(); });
-      gin.addEventListener('input',function(){ var v=parseFloat(this.value); if(!isFinite(v)) return; clearPin(); if(state.autoLock!==false){ setGrams(idx,v); } else { var cwv=coffeeWeight(); if(cwv>0){ state.rows[idx].s=clamp(v/cwv*100,0,100); normShares(); } } update(); });
+      sl.addEventListener('input',function(){ clearPin(); var v=parseFloat(this.value); setSharePct(idx,v); update(); });
+      gin.addEventListener('input',function(){ var v=parseFloat(this.value); if(!isFinite(v)) return; clearPin(); setGrams(idx,v); update(); });
       gin.addEventListener('blur',function(){ this.value=String(gramsOf(idx)); });
       box.appendChild(row);
       rowEls.push({row:row,dot:dot,sel:sel,sl:sl,pv:pv,gin:gin,gu:gu,pb:pb,bc:bc});
@@ -1010,13 +1029,15 @@ function buildMixBar(){
   for(var i=0;i<state.rows.length;i++){
     var b=BEANS[state.rows[i].i];
     var seg=el('div','mseg'), lb=el('span','mlbl','');
+    seg.style.setProperty('--hl',b.c);
     seg.appendChild(lb); pill.appendChild(seg);
     mixSegEls.push({seg:seg,lbl:lb,col:'',txt:'',mode:'',show:null});
-    var it=el('div','mleg'), dot=el('span','mlegdot'), nm=el('span','mlegnm',L(b));
-    dot.style.background=b.c;
-    it.appendChild(dot); it.appendChild(nm); leg.appendChild(it);
-    mixLegEls.push({it:it,dot:dot,nm:nm,col:b.c,name:L(b),show:true});
+    var it=el('div','mleg'), ln=el('span','mlegln'), dot=el('span','mlegdot'), nm=el('span','mlegnm',L(b));
+    dot.style.background=b.c; ln.style.background=b.c;
+    it.appendChild(ln); it.appendChild(dot); it.appendChild(nm); leg.appendChild(it);
+    mixLegEls.push({it:it,ln:ln,dot:dot,nm:nm,col:b.c,name:L(b),show:true});
   }
+  applyHl();
 }
 /* legend placer: every dot is centred on its own segment's measured centre and the
    names alternate above / below the bar, in the order the segments sit in the bar.
@@ -1101,7 +1122,7 @@ function paintMixBar(){
     if(g){
       g.it.style.flexGrow=(s>0?s:0).toFixed(4);
       if(g.show!==show){ g.show=show; g.it.style.display=show?'flex':'none'; }
-      if(g.col!==b.c){ g.col=b.c; g.dot.style.background=b.c; }
+      if(g.col!==b.c){ g.col=b.c; g.dot.style.background=b.c; if(g.ln) g.ln.style.background=b.c; }
       if(g.name!==L(b)){ g.name=L(b); g.nm.textContent=L(b); }
     }
   }
@@ -1122,7 +1143,7 @@ function paintMixBar(){
       if(!g2||!g2.show) continue;
       ent.push({el:g2.it,nm:g2.nm,seg:mixSegEls[i].seg});
     }
-    layoutLegend(lge,pill,ent,{gap:7,gutter:5});
+    layoutLegend(lge,pill,ent,{gap:2,gutter:5});
   }
   if(aria!==mixAria){ mixAria=aria; pill.setAttribute('aria-label',aria); }
 }
@@ -1340,6 +1361,7 @@ function paintDrag(){
     if(document.activeElement!==e.sl) e.sl.value=String(Math.round(state.rows[i].s*10)/10);
     e.sl.style.setProperty('--t',(clamp(state.rows[i].s,0,100)/100).toFixed(4));
     e.pv.textContent=pcts[i]+'%';
+    e.pv.style.background=BEANS[state.rows[i].i].c; e.pv.style.color=mixTextOn(BEANS[state.rows[i].i].c);
     if(document.activeElement!==e.gin) e.gin.value=String(g[i]);
     e.bc.textContent=money(priceOf(i))+' '+t.currency;
   }
@@ -1361,6 +1383,7 @@ function update(){
     if(document.activeElement!==e.sl) e.sl.value=String(Math.round(state.rows[i].s*10)/10);
     e.sl.style.setProperty('--t',(clamp(state.rows[i].s,0,100)/100).toFixed(4));
     e.pv.textContent=pcts[i]+'%';
+    e.pv.style.background=BEANS[state.rows[i].i].c; e.pv.style.color=mixTextOn(BEANS[state.rows[i].i].c);
     if(document.activeElement!==e.gin) e.gin.value=String(gramsOf(i));
     e.pb.textContent=money(b.p)+' '+t.perKg;
     e.bc.textContent=money(priceOf(i))+' '+t.currency;
@@ -1371,8 +1394,6 @@ function update(){
   var sp=document.getElementById('witchBody'); sp.hidden=!spOn();
   var tog=document.querySelectorAll('#witchTog button');
   for(i=0;i<tog.length;i++) tog[i].classList.toggle('on',(tog[i].dataset.w==='1')===spOn());
-  var altg=document.querySelectorAll('#autoLockTog button');
-  for(i=0;i<altg.length;i++) altg[i].classList.toggle('on',(altg[i].dataset.w==='1')===!!state.autoLock);
   var spb=document.querySelectorAll('#spGrid .sp');
   for(i=0;i<spb.length;i++){ var on=state.spices.indexOf(SPICES[i].v)>=0; spb[i].classList.toggle('on',on); spb[i].setAttribute('aria-pressed',on?'true':'false'); }
   var pcts2=document.querySelectorAll('#spPctRow button');
@@ -1403,15 +1424,19 @@ function renderCalc(){
   for(i=0;i<state.rows.length;i++){
     var b=BEANS[state.rows[i].i],g=gramsOf(i),gr=g/(1-state.loss/100);
     greenTot+=gr; roastTot+=g;
-    rows+='<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+b.c+';margin-inline-end:6px"></span>'+esc(L(b))+'</td><td class="num">'+pcts[i]+'%</td><td class="num">'+gram(gr)+'</td></tr>';
+    rows+='<tr><td><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+b.c+';margin-inline-end:6px"></span>'+esc(L(b))+'</td><td class="num">'+pcts[i]+'%</td><td class="num">'+gram(g)+'</td><td class="num">'+money(priceOf(i))+'</td></tr>';
   }
   if(spOn()&&state.spices.length){
     var sg=spiceTotalGrams(); roastTot+=sg;
-    rows+='<tr class="sp"><td>'+esc(t.wLine1)+'</td><td class="num">'+spPct()+'%</td><td class="num">—</td></tr>';
+    rows+='<tr class="sp"><td>'+esc(t.wLine1)+'</td><td class="num">'+spPct()+'%</td><td class="num">'+g1(sg)+'</td><td class="num">'+money(spiceCost())+'</td></tr>';
   }
   body.innerHTML=rows;
   document.getElementById('tfTotal').textContent=t.tfTotal;
-  document.getElementById('tfGreen').textContent=gram(greenTot);
+  document.getElementById('tfPct').textContent='100%';
+  document.getElementById('tfGrams').textContent=gram(roastTot)+' '+t.g;
+  document.getElementById('tfCost').textContent=money(grandTotal())+' '+t.currency;
+  var avgkg=totalWeightOf()>0? grandTotal()/(totalWeightOf()/1000) : 0;
+  document.getElementById('tfSub').textContent=t.tfAvg+': '+money(avgkg)+' '+t.perKg+' · '+t.thGreen+': '+gram(greenTot)+' '+t.g;
   var cb=coffeeTotal(),cs=spiceCost(),tot=cb+cs,bar=document.getElementById('costBar').children;
   bar[0].style.flex=String(tot>0?cb:1); bar[1].style.flex=String(tot>0?cs:0);
   document.getElementById('lgBeans').textContent=t.lgBeans+' · '+money(cb)+' '+t.currency;
@@ -1595,7 +1620,7 @@ function buildPrint(){
         '<div><span>'+esc(t.printRoast)+'</span><b>'+esc(L(roastObj()))+'</b></div>'+
         '<div><span>'+esc(t.printWeight)+'</span><b>'+gram(tw)+' '+t.g+'</b></div>'+
         '<div><span>'+esc(t.printStrength)+'</span><b><bdi dir="ltr">'+fmtS(strength())+' / 10</bdi></b></div>'+
-        '<div><span>'+esc(t.printRobusta)+'</span><b>'+Math.round(robustaPct())+'%</b></div>'+
+        (Math.round(robustaPct())>0 ? '<div><span>'+esc(t.printRobusta)+'</span><b>'+Math.round(robustaPct())+'%</b></div>' : '')+
       '</div>'+
       mixPrint+'<table class="ps-bt"><colgroup><col style="width:46%"><col style="width:16%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>'+esc(t.printBean)+'</th><th>'+esc(t.printPct)+'</th><th>'+esc(t.printGrams)+'</th><th>'+esc(t.printCost)+'</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+spiceHtml+
       '<div class="ps-tlabel">'+esc(t.l2)+'</div><div class="ps-taste">'+tcell+'</div>'+
@@ -1751,8 +1776,6 @@ function applyLang(){
   document.getElementById('lblArabica').textContent=t.lblArabica;
   document.getElementById('l1').textContent=t.l1; document.getElementById('h1').textContent=t.h1;
   document.getElementById('lblGrind').textContent=t.lblGrind;
-  document.getElementById('lblAutoLock').textContent=t.alLbl;
-  var altx=document.querySelectorAll('#autoLockTog button'); if(altx.length>1){ altx[0].textContent=t.alFree; altx[1].textContent=t.alLock; }
   document.getElementById('lblRoast').textContent=t.lblRoast;
   document.getElementById('lblWeight').textContent=t.lblWeight;
   document.getElementById('wUnit').textContent=t.wUnit;
@@ -1770,7 +1793,8 @@ function applyLang(){
   document.getElementById('lossUnit').textContent=t.lossUnit;
   document.getElementById('thItem').textContent=t.thItem;
   document.getElementById('thPct').textContent=t.thPct;
-  document.getElementById('thGreen').textContent=t.thGreen;
+  document.getElementById('thWeight').textContent=t.thWeight;
+  document.getElementById('thCost').textContent=t.thCost;
   document.getElementById('l4').textContent=t.l4; document.getElementById('h4').textContent=t.h4;
   document.getElementById('lblName').textContent=t.lblName;
   document.getElementById('lblQuickW').textContent=t.lblQuickW;
@@ -1808,7 +1832,6 @@ document.getElementById('weightIn').addEventListener('input',function(){
 document.getElementById('weightIn').addEventListener('blur',function(){ this.value=String(totalWeightOf()); });
 document.getElementById('quickW').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; state.weight=Number(b.dataset.w); document.getElementById('weightIn').value=String(state.weight); update(); });
 document.getElementById('quickW2').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; state.weight=Number(b.dataset.w); document.getElementById('weightIn').value=String(state.weight); update(); });
-document.getElementById('autoLockTog').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; state.autoLock=b.dataset.w==='1'; update(); });
 document.getElementById('witchTog').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; state.witch=b.dataset.w==='1'; update(); });
 document.getElementById('addBean').addEventListener('click',function(){
   if(state.rows.length>=MAXROWS) return;
@@ -1878,6 +1901,8 @@ window.__stickers=drawStickerCanvas;
 <style id="glassBarOverride">
 .mseg{box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.55), 0 0 4px rgba(255,255,255,.9), 0 0 14px rgba(255,255,255,.95) !important}
 .ps-seg{box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.6) !important}
+.mseg.hl{box-shadow:0 0 16px var(--hl,#1B4D3E), 0 0 6px var(--hl,#1B4D3E), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(0,0,0,.16) !important;transform:scaleY(1.14) !important;z-index:3}
+.mleg.hl .mlegdot,.mleg.hl .mlegln{animation:pinPulse .9s ease-in-out infinite}
 </style>
 <script>
 (function(){
